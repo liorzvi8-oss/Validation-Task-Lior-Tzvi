@@ -273,7 +273,7 @@ function uPassOK() {
         }
     }
     if (!hasLetter || !hasDigit) {
-        showError("uPass", "סיסמא חייבת להכיל גם אותיות באנגלית וגם ספרות");
+        showError("uPass", "סיסמא חייבת להכיל אותיות באנגלית וספרות");
         return false;
     }
     return true;
@@ -313,7 +313,7 @@ function uMobileOK() {
     var errors = [];
     if (isPrefEmpty) {
         mPref.style.borderColor = "red";
-        errors.push("חסרה קידומת");
+        errors.push("יש לבחור קידומת");
     }
 
     var onlyDigits = true;
@@ -330,7 +330,7 @@ function uMobileOK() {
         errors.push("מספר טלפון חייב להכיל ספרות בלבד");
     } else if (umobile.value.length != 7) {
         umobile.style.borderColor = "red";
-        errors.push("אורך מספר טלפון 7 ספרות ללא קידומת");
+        errors.push("יש לרשום 7 ספרות");
     }
 
     if (errors.length > 0) {
