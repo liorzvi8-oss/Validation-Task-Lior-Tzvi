@@ -6,6 +6,31 @@
     pageInitilize();
 });
 
+function resetForm() {
+    var textFields = ["fName", "lName", "uEmail", "uPass", "confirmPassword", "uMobile"];
+    for (var i = 0; i < textFields.length; i++) {
+        resetError(textFields[i]);
+    }
+
+    resetError("day");
+    document.getElementById("month").style.borderColor = "";
+    document.getElementById("year").style.borderColor = "";
+    document.getElementById("mPhonePref").style.borderColor = "";
+
+    document.getElementById("gender_error").innerHTML = "";
+    document.getElementById("terms_error").innerHTML = "";
+
+    document.getElementById("uPass").type = "password";
+
+    setTimeout(function () {
+        document.getElementById("year").selectedIndex = 0;
+        document.getElementById("month").selectedIndex = 0;
+        document.getElementById("day").selectedIndex = 0;
+        dayInitilize();
+        document.getElementById("mPhonePref").selectedIndex = 0;
+    }, 0);
+}
+
 function pageInitilize() {
     yearInitilize();
     monthInitilize();
@@ -275,28 +300,46 @@ function uMobileOK() {
     resetError("uMobile");
     mPref.style.borderColor = "";
 
-    if (mPref.value == "") {
+    var isPrefEmpty = (mPref.value == "");
+    var isNumEmpty = (umobile.value.length == 0);
+
+    if (isPrefEmpty && isNumEmpty) {
         mPref.style.borderColor = "red";
-        document.getElementById("uMobile_error").innerHTML = "יש לבחור קידומת";
+        umobile.style.borderColor = "red";
+        document.getElementById("uMobile_error").innerHTML = "שדה חובה";
         return false;
     }
-    if (umobile.value.length == 0) {
-        showError("uMobile", "שדה חובה");
-        return false;
+
+    var errors = [];
+    if (isPrefEmpty) {
+        mPref.style.borderColor = "red";
+        errors.push("חסרה קידומת");
     }
-    if (umobile.value.length != 7) {
-        showError("uMobile", "אורך מספר טלפון 7 ספרות ללא קידומת");
-        return false;
-    }
+
+    var onlyDigits = true;
     for (var i = 0; i < umobile.value.length; i++) {
         var c = umobile.value[i];
         if (c < '0' || c > '9') {
-            showError("uMobile", "מספר טלפון חייב להכיל ספרות בלבד");
-            return false;
+            onlyDigits = false;
+            break;
         }
+    }
+
+    if (!onlyDigits) {
+        umobile.style.borderColor = "red";
+        errors.push("מספר טלפון חייב להכיל ספרות בלבד");
+    } else if (umobile.value.length != 7) {
+        umobile.style.borderColor = "red";
+        errors.push("אורך מספר טלפון 7 ספרות ללא קידומת");
+    }
+
+    if (errors.length > 0) {
+        document.getElementById("uMobile_error").innerHTML = errors.join("<br>");
+        return false;
     }
     return true;
 }
+
 
 function bDateOK() {
     var bDay = document.getElementById("day");
