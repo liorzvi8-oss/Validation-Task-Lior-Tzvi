@@ -5,6 +5,45 @@ function pageInitilize() {
     monthInitilize();
     dayInitilize();
     mobilePrefInitilize();
+    attachAutoReset();
+}
+
+function attachAutoReset() {
+    var textFields = ["fName", "lName", "uEmail", "uPass", "confirmPassword", "uMobile"];
+    for (var i = 0; i < textFields.length; i++) {
+        (function (id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", function () {
+                    resetError(id);
+                });
+            }
+        })(textFields[i]);
+    }
+
+    var dateFields = ["day", "month", "year"];
+    for (var i = 0; i < dateFields.length; i++) {
+        var el = document.getElementById(dateFields[i]);
+        if (el) {
+            el.addEventListener("change", function () {
+                resetError("day");
+            });
+        }
+    }
+
+    var genders = document.getElementsByName("gender");
+    for (var i = 0; i < genders.length; i++) {
+        genders[i].addEventListener("change", function () {
+            document.getElementById("gender_error").innerHTML = "";
+        });
+    }
+
+    var terms = document.getElementById("termsID");
+    if (terms) {
+        terms.addEventListener("change", function () {
+            document.getElementById("terms_error").innerHTML = "";
+        });
+    }
 }
 
 function yearInitilize() {
@@ -118,8 +157,10 @@ function validate() {
     var confirmPass = confirmPassOK();
     var uMobile = uMobileOK();
     var bDate = bDateOK();
+    var gender = genderOK();
+    var terms = termsOK();
 
-    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate;
+    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate && gender && terms;
 }
 
 function resetError(id) {
@@ -138,7 +179,7 @@ function fNameOK() {
 
     resetError("fName");
     if (fname.value.length == 0) {
-        showError("fName", "חסר שם פרטי!");
+        showError("fName", "שדה חובה");
         return false;
     }
 
@@ -151,7 +192,7 @@ function lNameOK() {
 
     resetError("lName");
     if (lname.value.length == 0) {
-        showError("lName", "חסר שם משפחה!");
+        showError("lName", "שדה חובה");
         return false;
     }
 
@@ -164,7 +205,15 @@ function uEmailOK() {
 
     resetError("uEmail");
     if (uemail.value.length == 0) {
-        showError("uEmail", "חסר אימייל!");
+        showError("uEmail", "שדה חובה");
+        return false;
+    }
+
+    var atIndex = uemail.value.indexOf("@");
+    var dotIndex = uemail.value.lastIndexOf(".");
+
+    if (atIndex < 1 || dotIndex < atIndex + 2 || dotIndex + 2 >= uemail.value.length) {
+        showError("uEmail", "כתובת אימייל לא תקינה!");
         return false;
     }
 
@@ -177,7 +226,7 @@ function uPassOK() {
 
     resetError("uPass");
     if (upass.value.length == 0) {
-        showError("uPass", "חסר סיסמא!");
+        showError("uPass", "שדה חובה");
         return false;
     }
 
@@ -186,12 +235,29 @@ function uPassOK() {
         return false;
     }
 
-    for (var i = 0; i < upass.value.length; i++) {
-        var c = upass.value[i];
-        if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && !(c >= '0' && c <= '9')) {
+    let uPass = document.getElementById("uPass").value;
+
+    document.getElementById("uPass_error").innerHTML = "";
+
+    let hasLetter = false;
+    let hasDigit = false;
+
+    for (let i = 0; i < uPass.length; i++) {
+        let c = uPass[i];
+
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+            hasLetter = true;
+        } else if (c >= '0' && c <= '9') {
+            hasDigit = true;
+        } else {
             showError("uPass", "סיסמא חייבת להכיל אותיות באנגלית וספרות בלבד!");
             return false;
         }
+    }
+
+    if (!hasLetter || !hasDigit) {
+        showError("uPass", "סיסמא חייבת להכיל גם אותיות באנגלית וגם ספרות!");
+        return false;
     }
 
     return true;
@@ -204,7 +270,7 @@ function confirmPassOK() {
 
     resetError("confirmPassword");
     if (confirmpass.value.length == 0) {
-        showError("confirmPassword", "חסר אימות סיסמא!");
+        showError("confirmPassword", "שדה חובה");
         return false;
     }
 
@@ -222,13 +288,21 @@ function uMobileOK() {
 
     resetError("uMobile");
     if (umobile.value.length == 0) {
-        showError("uMobile", "חסר טלפון!");
+        showError("uMobile", "שדה חובה");
         return false;
     }
 
     if (umobile.value.length != 7) {
-        showError("uMobile", "מספר טלפון חייב להכיל 7 ספרות!");
+        showError("uMobile", "אורך מספר טלפון 7 ספרות ללא קידומת!");
         return false;
+    }
+
+    for (var i = 0; i < umobile.value.length; i++) {
+        var c = umobile.value[i];
+        if (c < '0' || c > '9') {
+            showError("uMobile", "מספר טלפון חייב להכיל ספרות בלבד!");
+            return false;
+        }
     }
 
     return true;
@@ -279,4 +353,40 @@ function isLeapYear(uYear) {
     }
 
     return false;
+}
+
+function genderOK() {
+
+    var genders = document.getElementsByName("gender");
+    var isSelected = false;
+
+    document.getElementById("gender_error").innerHTML = "";
+
+    for (var i = 0; i < genders.length; i++) {
+        if (genders[i].checked) {
+            isSelected = true;
+            break;
+        }
+    }
+
+    if (!isSelected) {
+        document.getElementById("gender_error").innerHTML = "חובה לבחור מגדר!";
+        return false;
+    }
+
+    return true;
+}
+
+function termsOK() {
+
+    var terms = document.getElementById("termsID");
+
+    document.getElementById("terms_error").innerHTML = "";
+
+    if (!terms.checked) {
+        document.getElementById("terms_error").innerHTML = "חובה לאשר את תנאי השימוש!";
+        return false;
+    }
+
+    return true;
 }
