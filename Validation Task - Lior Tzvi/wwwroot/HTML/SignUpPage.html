@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="utf-8">
+    <title>SignUp</title>
+
+    <script src="../js/validation.js"></script>
+
+    <style>
+        body {
+            direction: rtl;
+            font-family: Arial;
+            margin: 0;
+            background-color: white;
+        }
+
+        .main-table {
+            width: 85%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+            .main-table td,
+            .main-table th {
+                border: 1px solid #777;
+                padding: 10px;
+            }
+
+        .title {
+            color: #5CAF49;
+            font-size: 28px;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .form-table {
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+            .form-table td {
+                padding: 10px;
+            }
+
+        input:not([type="checkbox"]):not([type="radio"]),
+        select {
+            padding: 7px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        .submit {
+            width: 100%;
+            height: 40px;
+            background-color: #5CAF49;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+            .submit:hover {
+                background-color: #438d38;
+            }
+
+        .menu-link {
+            text-decoration: none;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <table class="main-table">
+        <tr>
+            <td colspan="7"></td>
+        </tr>
+
+        <tr>
+            <td style="width:25%"></td>
+
+            <td>
+                <a href="index.html" class="menu-link">
+                    <b>LOGO</b>
+                </a>
+            </td>
+
+            <th>צור קשר</th>
+            <th>תקנון</th>
+            <th>אודות</th>
+            <th>על הפרויקט</th>
+
+            <td style="width:25%"></td>
+        </tr>
+
+        <tr>
+            <th colspan="7" class="title">
+                דף הרשמה
+            </th>
+        </tr>
+    </table>
+
+    <form id="form1"
+          action="mytables.html"
+          onsubmit="return validate()">
+
+        <table class="main-table">
+
+            <tr>
+                <td style="width:50%; vertical-align:top">
+
+                    <table class="form-table">
+                        <!-- PhoneNumber w -->
+                        <tr>
+                            <td><h3>טלפון:</h3></td>
+
+                            <td>
+                                <input type="text"
+                                       name="uMobile"
+                                       id="uMobile"
+                                       placeholder="טלפון נייד"
+                                       inputmode="numeric">
+
+                                <select id="mPhonePref"
+                                        name="mPhonePref">
+                                </select>
+                            </td>
+
+                            <td id="uMobile_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td><h3>תאריך לידה:</h3></td>
+
+                            <td>
+                                <select id="day"
+                                        name="day">
+                                </select>
+
+                                <select id="month"
+                                        name="month"
+                                        onchange="dayInitilize()">
+                                </select>
+
+                                <select id="year"
+                                        name="year"
+                                        onchange="dayInitilize()">
+                                </select>
+                            </td>
+
+                            <td id="day_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td><h3>מגדר:</h3></td>
+
+                            <td>
+                                <input type="radio"
+                                       id="male"
+                                       name="gender"
+                                       value="male">
+
+                                זכר
+
+                                <input type="radio"
+                                       id="female"
+                                       name="gender"
+                                       value="female">
+
+                                נקבה
+                            </td>
+
+                            <td id="gender_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="3">
+
+                                <input type="checkbox"
+                                       id="termsID"
+                                       name="terms">
+
+                                נא לעיין בתקנון ולאשר את
+                                <u style="color:blue">
+                                    תנאי השימוש
+                                </u>
+
+                                <div id="terms_error" class="error"></div>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="3">
+
+                                <input type="submit"
+                                       id="submit"
+                                       value="סיים הרשמה"
+                                       class="submit">
+
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+
+                <td style="vertical-align:top">
+
+                    <table class="form-table">
+
+                        <tr>
+                            <td><h3>שם פרטי:</h3></td>
+
+                            <td>
+                                <input type="text"
+                                       name="fName"
+                                       id="fName"
+                                       placeholder="שם פרטי">
+                            </td>
+
+                            <td id="fName_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td><h3>שם משפחה:</h3></td>
+
+                            <td>
+                                <input type="text"
+                                       name="lName"
+                                       id="lName"
+                                       placeholder="שם משפחה">
+                            </td>
+
+                            <td id="lName_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td><h3>Email:</h3></td>
+
+                            <td>
+                                <input type="text"
+                                       name="uEmail"
+                                       id="uEmail"
+                                       placeholder="Email">
+                            </td>
+
+                            <td id="uEmail_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td><h3>סיסמה:</h3></td>
+
+                            <td>
+
+                                <input type="password"
+                                       name="uPass"
+                                       id="uPass"
+                                       placeholder="סיסמה">
+
+                                <br>
+
+                                <input type="checkbox"
+                                       id="checkboxID"
+                                       onclick="showPassword()">
+
+                                show password
+
+                            </td>
+
+                            <td id="uPass_error" class="error"></td>
+                        </tr>
+
+                        <tr>
+                            <td><h3>אימות סיסמה:</h3></td>
+
+                            <td>
+                                <input type="password"
+                                       name="confirmPassword"
+                                       id="confirmPassword"
+                                       placeholder="אימות סיסמה">
+                            </td>
+
+                            <td id="confirmPassword_error"
+                                class="error">
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>
